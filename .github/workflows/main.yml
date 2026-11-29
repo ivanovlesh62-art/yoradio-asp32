@@ -29,13 +29,15 @@ jobs:
           ARDUINO_BOARD_MANAGER_ADDITIONAL_URLS: ""
         run: |
           rm -rf ~/.arduino15
-          PROTO="https"
-          HOST="://githubusercontent.com"
+          SUB="raw"
+          DOMAIN="githubusercontent.com"
           REPO="espressif/arduino-esp32/gh-pages/package_esp32_index.json"
-          ESP_URL="${PROTO}://${HOST}/${REPO}"
+          ESP_URL="https://${SUB}.${DOMAIN}/${REPO}"
+          echo "URL: $ESP_URL"
           arduino-cli config init --overwrite
           arduino-cli core update-index --additional-urls "$ESP_URL"
           arduino-cli core install esp32:esp32@3.0.7 --additional-urls "$ESP_URL"
+
 
       - name: Install Required Libraries
         run: |
