@@ -24,18 +24,18 @@ jobs:
       - name: Install Arduino CLI
         uses: arduino/setup-arduino-cli@v2
 
-      - name: Configure and Install ESP32 Core 2.0.17
+      - name: Configure and Install ESP32 Core 3.0.7
         env:
           ARDUINO_BOARD_MANAGER_ADDITIONAL_URLS: ""
         run: |
           rm -rf ~/.arduino15
           PROTO="https"
-          HOST="raw.githubusercontent.com"
+          HOST="://githubusercontent.com"
           REPO="espressif/arduino-esp32/gh-pages/package_esp32_index.json"
           ESP_URL="${PROTO}://${HOST}/${REPO}"
           arduino-cli config init --overwrite
           arduino-cli core update-index --additional-urls "$ESP_URL"
-          arduino-cli core install esp32:esp32@2.0.17 --additional-urls "$ESP_URL"
+          arduino-cli core install esp32:esp32@3.0.7 --additional-urls "$ESP_URL"
 
       - name: Install Required Libraries
         run: |
@@ -156,8 +156,6 @@ jobs:
           void LiquidCrystal_I2C::expanderWrite(uint8_t d) { Wire.beginTransmission(_addr); Wire.write((int)(d) | _backlightval); Wire.endTransmission(); }
           EOF
 
-
-
       - name: Copy custom font
         run: |
           if [ -f "yoRadio/fonts/glcdfont.c" ]; then
@@ -184,7 +182,7 @@ jobs:
             --flash_size 4MB \
             0x1000 ./build_out/*.ino.bootloader.bin \
             0x8000 ./build_out/*.ino.partitions.bin \
-            0xe000 ~/.arduino15/packages/esp32/hardware/esp32/2.0.17/tools/partitions/boot_app0.bin \
+            0xe000 ~/.arduino15/packages/esp32/hardware/esp32/3.0.7/tools/partitions/boot_app0.bin \
             0x10000 ./build_out/*.ino.bin
 
       - name: Upload Firmware Artifacts
@@ -194,4 +192,3 @@ jobs:
           path: |
             yoRadio_merged.bin
             ./build_out/*.ino.bin
-            
