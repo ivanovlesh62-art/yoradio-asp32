@@ -1,7 +1,7 @@
 #ifndef myoptions_h
 #define myoptions_h
 
-/* --- Дисплей 20x2 с I2C-адаптером PCF8574T --- */
+/* --- Дисплей 20x2 (ABC020002B04-YKY-R) с I2C-адаптером PCF8574T --- */
 #define DSP_MODEL DSP_2002I2C
 #define LCD_I2C_ADDR 0x27
 #define I2C_SDA 21
@@ -13,15 +13,15 @@
 #define I2S_LRC  25  // WSEL
 #define VS1053_CS 255
 
-/* --- Энкодер EC11 --- */
+/* --- Энкодер EC11 (громкость + кнопка Play/Stop) --- */
 #define ENC_BTNR 32
 #define ENC_BTNL 33
 #define ENC_BTNB 14
 #define ENC_INTERNALPULLUP true
 
-/* --- Две дополнительные кнопки --- */
-#define BTN_LEFT  12
-#define BTN_RIGHT 13
+/* --- 2 отдельные кнопки (переключение станций на замыкание на GND) --- */
+#define BTN_UP    4   // Предыдущая станция
+#define BTN_DOWN  13  // Следующая станция
 #define BTN_INTERNALPULLUP true
 
 #endif
