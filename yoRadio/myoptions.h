@@ -20,8 +20,9 @@
 #define ENC_INTERNALPULLUP true
 
 /* --- 2 отдельные кнопки (переключение станций на замыкание на GND) --- */
-#define BTN_UP    4   // Предыдущая станция
-#define BTN_DOWN  13  // Следующая станция
+#define BTN_LEFT  4
+#define BTN_RIGHT 13
 #define BTN_INTERNALPULLUP true
+
 
 #endif
