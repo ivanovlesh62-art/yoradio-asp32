@@ -483,10 +483,14 @@ void onBtnClick(int id) {
   pm.on_btn_click(btnid);
   if (network.status != CONNECTED && network.status!=SDREADY && (controlEvt_e)id!=EVT_BTNMODE && !passBnCenter) return;
   switch (btnid) {
-    case EVT_BTNLEFT: {
-        controlsEvent(false);
+   case EVT_BTNLEFT: {
+        if (display.mode() == PLAYER) {
+          player.prev();
+        } else {
+          controlsEvent(false);
+        }
         break;
-      }
+       }
     case EVT_BTNCENTER:
     case EVT_ENCBTNB:
     case EVT_ENC2BTNB: {
@@ -518,8 +522,12 @@ void onBtnClick(int id) {
         }
         break;
       }
-    case EVT_BTNRIGHT: {
-        controlsEvent(true);
+   case EVT_BTNRIGHT: {
+        if (display.mode() == PLAYER) {
+          player.next();
+        } else {
+          controlsEvent(true);
+        }
         break;
       }
     case EVT_BTNUP:
